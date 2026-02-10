@@ -1,0 +1,22 @@
+#!/bin/bash
+# Deploy Meeting Cutter to Railway
+
+echo "Deploying to Railway..."
+echo ""
+echo "To deploy, run these commands on your machine:"
+echo ""
+echo "1. Install Railway CLI:"
+echo "   curl -fsSL https://railway.app/install.sh | sh"
+echo ""
+echo "2. Login and deploy:"
+echo "   railway login"
+echo "   railway init"
+echo "   railway up"
+echo ""
+echo "Or deploy via GitHub:"
+echo "   1. Push this repo to GitHub"
+echo "   2. Go to railway.app and connect the repo"
+echo ""
+echo "Your app will be live at: https://your-app.up.railway.app"
+echo ""
+echo "Current status: Running locally on port 3000"

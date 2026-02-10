@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Cutter ⚡️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' },
+                        success: { 400: '#4ade80', 500: '#22c55e' },
+                        warning: { 400: '#fbbf24', 500: '#f59e0b' },
+                        danger: { 400: '#f87171', 500: '#ef4444' }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 's infinite',
+                   pulse 4 },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 50%, #0a0a0f 100%); }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+        .gradient-text { background: linear-gradient(135deg, #f97316, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(249,115,22,0.3); }
+        .score-ring { background: conic-gradient(var(--color) calc(var(--score) * 1%), rgba(255,255,255,0.1) 0); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 -left-20 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-danger-500/15 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="relative z-10">
+        <header class="py-8 px-6">
+            <nav class="max-w-5xl mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">⚡️</span>
+                    <span class="text-xl font-bold gradient-text">Meeting Cutter</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#how" class="text-gray-400 hover:text-white text-sm">How</a>
+                    <a href="#pricing" class="text-gray-400 hover:text-white text-sm">Pricing</a>
+                </div>
+            </nav>
+        </header>
+        
+        <main class="px-6 py-16">
+            <div class="max-w-2xl mx-auto text-center mb-12">
+                <h1 class="text-5xl font-bold mb-4">
+                    <span class="gradient-text">Stop useless meetings</span>
+                </h1>
+                <p class="text-gray-400">Paste your agenda. Get an instant score. Save time.</p>
+            </div>
+            
+            <div class="glass rounded-3xl p-8 mb-12 max-w-2xl mx-auto">
+                <textarea id="agenda" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 mb-4" rows="4" placeholder="Paste meeting agenda..."></textarea>
+                <div class="flex gap-4">
+                    <button onclick="analyze()" class="btn-primary flex-1 py-4 rounded-2xl font-semibold">✨ Analyze</button>
+                    <button onclick="document.getElementById('agenda').value='Weekly sync to discuss Q3 goals and brainstorm ideas for product roadmap'" class="px-6 py-4 rounded-2xl bg-white/5 text-gray-400 text-sm">Example</button>
+                </div>
+            </div>
+            
+            <div id="result" class="hidden glass rounded-3xl p-8 mb-12 max-w-2xl mx-auto">
+                <div class="flex items-center gap-8">
+                    <div id="scoreCircle" class="w-32 h-32 rounded-full flex items-center justify-center">
+                        <div class="w-24 h-24 rounded-full bg-[#0a0a0f] flex flex-col items-center">
+                            <span id="scoreValue" class="text-4xl font-bold">0</span>
+                            <span class="text-xs text-gray-500">SCORE</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 id="verdict" class="text-2xl font-bold mb-2">-</h3>
+                        <p id="reason" class="text-gray-400 text-sm">-</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-3xl mb-3">🎯</div>
+                    <h3 class="font-semibold mb-1">Data-Driven</h3>
+                    <p class="text-gray-500 text-sm">Scientific analysis</p>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-3xl mb-3">⚡️</div>
+                    <h3 class="font-semibold mb-1">Instant</h3>
+                    <p class="text-gray-500 text-sm">Results in seconds</p>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-3xl mb-3">💰</div>
+                    <h3 class="font-semibold mb-1">Save Money</h3>
+                    <p class="text-gray-500 text-sm">Skip wasted time</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="py-6 px-6 border-t border-white/5 text-center">
+            <p class="text-gray-500 text-sm">© 2024 Meeting Cutter. Built by Catalyst ⚡️</p>
+        </footer>
+    </div>
+    
+    <script>
+        function analyze() {
+            const agenda = document.getElementById('agenda').value.trim();
+            if (!agenda) return alert('Enter agenda');
+            
+            let score = 50;
+            const lower = agenda.toLowerCase();
+            const words = agenda.split(/\s+/).length;
+            
+            if (lower.includes('sync') || lower.includes('alignment')) score -= 10;
+            if (lower.includes('decide') || lower.includes('approve')) score += 15;
+            if (words < 5) score -= 25;
+            if (words > 30) score -= 5;
+            
+            score = Math.max(0, Math.min(100, score));
+            
+            const color = score >= 70 ? '#22c55e' : score >= 40 ? '#f59e0b' : '#ef4444';
+            const verdicts = { high: 'Worth attending! ✅', medium: 'Proceed with caution ⚠️', low: 'Skip it. ✂️' };
+            
+            document.getElementById('scoreCircle').style.setProperty('--score', score);
+            document.getElementById('scoreCircle').style.setProperty('--color', color);
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('verdict').textContent = score >= 70 ? verdicts.high : score >= 40 ? verdicts.medium : verdicts.low;
+            document.getElementById('verdict').style.color = color;
+            document.getElementById('reason').textContent = score >= 70 ? 'Clear agenda with action items' : 'Consider skipping or requesting more info';
+            
+            document.getElementById('result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
